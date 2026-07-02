@@ -1,4 +1,4 @@
-# taskboards-monitoring
+# taskcards-monitor-ha
 
 Überwacht ein passwortgeschütztes [taskcards.de](https://www.taskcards.de/)-Board
 auf Änderungen und sendet bei Aktualisierungen eine **Signal-Nachricht über Home
@@ -51,7 +51,7 @@ flowchart LR
 
    ```bash
    git clone --recurse-submodules <repo-url>
-   cd taskboards-monitoring
+   cd taskcards-monitor-ha
    ```
 
    (Bereits geklont? `git submodule update --init` nachziehen.)
@@ -124,7 +124,7 @@ docker compose run --rm taskcards-monitor history "$BOARD_ID"    # Änderungsver
 Stündliche Prüfung per `crontab -e`:
 
 ```cron
-0 * * * * /home/renao/devel/taskboards-monitoring/monitor.sh >> /home/renao/devel/taskboards-monitoring/cron.log 2>&1
+0 * * * * /home/renao/devel/taskcards-monitor-ha/monitor.sh >> /home/renao/devel/taskcards-monitor-ha/cron.log 2>&1
 ```
 
 ## Verhältnis zu taskcards-monitor (Upstream)
