@@ -69,8 +69,11 @@ flowchart LR
    | --- | --- |
    | `BOARD_ID` | Board-ID aus der Board-URL |
    | `VIEW_TOKEN` | Token aus dem Freigabe-Link (`...?token=...`) |
-   | `TASKCARDS_PASSWORD` | Passwort des Boards |
+   | `TASKCARDS_PASSWORD` | **Optional** – Passwort des Boards; leer lassen bei Boards ohne Passwortschutz |
    | `HA_WEBHOOK_URL` | z. B. `http://<ha-host>:8123/api/webhook/taskcards_update` |
+
+   > `TASKCARDS_PASSWORD` ist optional: Boards ohne Passwort (nur Token oder
+   > öffentlich) funktionieren mit leerem Wert.
 
 3. Cache-Verzeichnis anlegen (der Container läuft als UID 1000):
 
