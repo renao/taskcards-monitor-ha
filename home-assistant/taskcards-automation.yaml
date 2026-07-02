@@ -1,28 +1,49 @@
 # Home Assistant Automation für TaskCards-Updates
 #
-# Diese Automation in Home Assistant anlegen:
-#   Einstellungen → Automationen & Szenen → Automation → "Im YAML-Editor bearbeiten"
-# und den folgenden Block einfügen. Alternativ den Inhalt in automations.yaml
-# ergänzen.
-#
 # Der Monitor sendet einen POST an:
 #   http://<ha-host>:8123/api/webhook/taskcards_update
 # mit JSON-Body { "message": "...", "board_name": "...", ... }.
 #
 # Passe "notify.signal" an den Namen deines Signal-Notify-Dienstes an,
 # falls dieser anders heißt (z. B. notify.signal_family).
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# VARIANTE A (empfohlen): Neue Automation anlegen und den YAML-Editor nutzen
+#   Einstellungen → Automationen & Szenen → "+ Automation erstellen" →
+#   (leere Automation) → oben rechts "⋮" → "Im YAML-Editor bearbeiten".
+# Dort wird ein EINZELNES Objekt erwartet – also OHNE führendes "-".
+# Genau den folgenden Block dort einfügen:
 
-- alias: TaskCards Update -> Signal
-  id: taskcards_update_signal
-  trigger:
-    - platform: webhook
-      webhook_id: taskcards_update
-      # Nur aus dem lokalen Netzwerk erreichbar (empfohlen):
-      local_only: true
-      allowed_methods:
-        - POST
-  action:
-    - service: notify.signal
-      data:
-        message: "{{ trigger.json.message }}"
-  mode: queued
+alias: TaskCards Update -> Signal
+description: "Sendet eine Signal-Nachricht bei Änderungen am TaskCards-Board"
+trigger:
+  - platform: webhook
+    webhook_id: taskcards_update
+    # Nur aus dem lokalen Netzwerk erreichbar (empfohlen):
+    local_only: true
+    allowed_methods:
+      - POST
+condition: []
+action:
+  - service: notify.signal
+    data:
+      message: "{{ trigger.json.message }}"
+mode: queued
+
+# ─────────────────────────────────────────────────────────────────────────────
+# VARIANTE B: Direkt in die Datei automations.yaml eintragen.
+# Dort ist eine LISTE erforderlich, also mit führendem "-" und einer "id":
+#
+# - id: taskcards_update_signal
+#   alias: TaskCards Update -> Signal
+#   trigger:
+#     - platform: webhook
+#       webhook_id: taskcards_update
+#       local_only: true
+#       allowed_methods:
+#         - POST
+#   action:
+#     - service: notify.signal
+#       data:
+#         message: "{{ trigger.json.message }}"
+#   mode: queued
