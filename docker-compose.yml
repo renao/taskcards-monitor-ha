@@ -1,0 +1,17 @@
+services:
+  taskcards-monitor:
+    build:
+      context: ./taskcards-monitor
+    image: taskcards-monitor-patched:latest
+    volumes:
+      # Persistent SQLite state (required for change detection across runs)
+      - ./cache:/app/.cache/taskcards-monitor
+    command: >
+      check ${BOARD_ID}
+      --token ${VIEW_TOKEN}
+    environment:
+      # Password and webhook URL are passed via env (not on the command line)
+      # so they don't leak into the container process list. Passing the webhook
+      # via env also avoids a broken command when HA_WEBHOOK_URL is still empty.
+      - TASKCARDS_PASSWORD=${TASKCARDS_PASSWORD}
+      - HA_WEBHOOK_URL=${HA_WEBHOOK_URL}

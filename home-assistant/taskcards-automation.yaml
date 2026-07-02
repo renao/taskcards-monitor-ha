@@ -1,0 +1,28 @@
+# Home Assistant Automation für TaskCards-Updates
+#
+# Diese Automation in Home Assistant anlegen:
+#   Einstellungen → Automationen & Szenen → Automation → "Im YAML-Editor bearbeiten"
+# und den folgenden Block einfügen. Alternativ den Inhalt in automations.yaml
+# ergänzen.
+#
+# Der Monitor sendet einen POST an:
+#   http://<ha-host>:8123/api/webhook/taskcards_update
+# mit JSON-Body { "message": "...", "board_name": "...", ... }.
+#
+# Passe "notify.signal" an den Namen deines Signal-Notify-Dienstes an,
+# falls dieser anders heißt (z. B. notify.signal_family).
+
+- alias: TaskCards Update -> Signal
+  id: taskcards_update_signal
+  trigger:
+    - platform: webhook
+      webhook_id: taskcards_update
+      # Nur aus dem lokalen Netzwerk erreichbar (empfohlen):
+      local_only: true
+      allowed_methods:
+        - POST
+  action:
+    - service: notify.signal
+      data:
+        message: "{{ trigger.json.message }}"
+  mode: queued

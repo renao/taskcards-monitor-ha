@@ -1,0 +1,7 @@
+# Secrets and local state
+.env
+cache/
+
+# Python
+__pycache__/
+*.pyc
