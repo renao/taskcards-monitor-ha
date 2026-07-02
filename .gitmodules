@@ -1,0 +1,4 @@
+[submodule "taskcards-monitor"]
+	path = taskcards-monitor
+	url = git@github.com:renao/taskcards-monitor.git
+	branch = deploy
